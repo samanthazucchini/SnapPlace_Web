@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnapPlace</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Tela de Login -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-container">
+            <div class="logo">
+                <img src="logo1.png" alt="SnapPlace Logo">
+            </div>
+            <div class="login-form">
+                <h2>Login</h2>
+                <div class="input-group">
+                    <input type="text" id="username" placeholder="Usuário">
+                </div>
+                <div class="input-group">
+                    <input type="password" id="password" placeholder="Senha">
+                </div>
+                <button id="login-btn" class="login-btn">
+                    <span class="btn-text">Entrar</span>
+                    <i class="fas fa-arrow-right btn-icon"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="map-screen" class="map-screen hidden">
+        <header class="header">
+            <div class="header-content">
+                <img src="logo1.png" alt="SnapPlace Logo" class="header-logo">
+                <h1>SnapPlace</h1>
+                <button id="fullscreen-btn" class="fullscreen-btn">
+                    <i class="fas fa-expand"></i>
+                </button>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="map-container">
+                <div id="map"></div>
+                <div class="map-controls">
+                    <button id="locate-btn" class="map-control-btn" title="Minha localização">
+                        <i class="fas fa-location-arrow"></i>
+                    </button>
+                    <button id="zoom-in-btn" class="map-control-btn" title="Zoom in">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <button id="zoom-out-btn" class="map-control-btn" title="Zoom out">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="controls">
+                <div class="status">
+                    <span class="status-icon location-icon">📍</span>
+                    <span id="locationStatus">Obtendo localização...</span>
+                </div>
+                <button id="refreshBtn" class="btn">
+                    <i class="fas fa-sync-alt"></i> Atualizar Mapa
+                </button>
+            </div>
+
+            <div class="photos-section">
+                <h2>Fotos Recentes</h2>
+                <div id="photosContainer" class="photos-container">
+                </div>
+            </div>
+        </div>
+
+        <div id="status-modal" class="modal hidden">
+            <div class="modal-content">
+                <p id="status-message"></p>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>Desenvolvido para o Mini Hack-a-thon SENAI Cruzeiro</p>
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
